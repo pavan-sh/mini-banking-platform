@@ -16,7 +16,13 @@ const getAccountsById = async (id) => {
   return account;
 };
 
+const createAccount = async (accDetails) => {
+  const account = await accountRepository.create(accDetails);
+  return account;
+};
+
 module.exports = {
   getAllAccounts,
   getAccountsById,
+  createAccount,
 };

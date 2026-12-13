@@ -10,7 +10,12 @@ const findById = (accId) => {
   });
 };
 
+const create = (accDetails) => {
+  return accountsModel.create(accDetails);
+};
+
 module.exports = {
   findAll,
   findById,
+  create,
 };
