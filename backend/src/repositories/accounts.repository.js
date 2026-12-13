@@ -1,15 +1,13 @@
-const accounts = [
-  { id: 101, name: "Rahul", balance: 50000 },
-  { id: 102, name: "Priya", balance: 75000 },
-  { id: 103, name: "Amit", balance: 25000 },
-];
+const accountsModel = require("../models/accounts.model");
 
 const findAll = () => {
-  return accounts;
+  return accountsModel.find();
 };
 
 const findById = (accId) => {
-  return accounts.find((acc) => acc.id === accId);
+  return accountsModel.findOne({
+    accountNumber: accId,
+  });
 };
 
 module.exports = {

@@ -1,13 +1,13 @@
 const accountService = require("../services/accounts.service");
 
-const getAllAccounts = (req, res, next) => {
-  const accounts = accountService.getAllAccounts();
+const getAllAccounts = async (req, res, next) => {
+  const accounts = await accountService.getAllAccounts();
   res.status(200).json(accounts);
 };
 
-const getAccountsById = (req, res, next) => {
-  const accounts = accountService.getAccountsById(Number(req.params.id));
-  res.status(200).json(accounts);
+const getAccountsById = async (req, res, next) => {
+  const account = await accountService.getAccountsById(req.params.id);
+  res.status(200).json(account);
 };
 
 module.exports = {
